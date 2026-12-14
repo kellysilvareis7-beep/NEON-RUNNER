@@ -53,6 +53,46 @@ button:active{background:#0ff6}
 </div>
 <div id="p" class="h"><div><button data-k="ArrowLeft">◀</button><button data-k="ArrowRight">▶</button></div><div><button id="bf" class="h" data-k="KeyC">F</button><button data-k="KeyX">B</button><button data-k="Space">A</button></div></div></div>
 <script>
+/* Contador do anúncio isolado do código do jogo.
+   Assim, erros ou pausas no loop do jogo não impedem a contagem. */
+(function () {
+  const modal = document.getElementById('adModal');
+  const number = document.getElementById('adCountdown');
+  const timerText = document.getElementById('adTimer');
+  const closeButton = document.getElementById('adClose');
+  if (!modal || !number || !timerText || !closeButton) return;
+
+  let finished = false;
+  const deadline = Date.now() + 5000;
+  closeButton.disabled = true;
+  closeButton.style.display = 'none';
+
+  function updateCountdown() {
+    if (finished) return;
+    const remaining = Math.max(0, deadline - Date.now());
+    const seconds = Math.ceil(remaining / 1000);
+    number.textContent = String(seconds);
+
+    if (remaining <= 0) {
+      finished = true;
+      number.textContent = '0';
+      timerText.textContent = 'Oferta disponível para você!';
+      closeButton.disabled = false;
+      closeButton.style.display = 'inline-block';
+      window.clearInterval(intervalId);
+    }
+  }
+
+  closeButton.addEventListener('click', function () {
+    if (!finished) return;
+    modal.style.display = 'none';
+  });
+
+  updateCountdown();
+  const intervalId = window.setInterval(updateCountdown, 100);
+})();
+</script>
+<script>
 'use strict';
 const cv=document.getElementById('c'),g=cv.getContext('2d'),W=512,H=288,T=32,S=2,LW=768,NLV=18,PI2=Math.PI*2,K={};
 g.imageSmoothingEnabled=true;g.imageSmoothingQuality='high';
@@ -147,11 +187,4 @@ mp('levels',1);
 if(mode==1&&!SV.sec){SV.sec=1;SV.coins+=250;giveLife();note('FASE SECRETA! +250 MOEDAS +1 VIDA')}
 if(mode==2&&SV.evDone!=dayNum()){SV.evDone=dayNum();SV.coins+=200;giveLife();note('EVENTO COMPLETO! +200 MOEDAS +1 VIDA')}
 xAch()}
-function xStar(x,y,r,c){g.fillStyle=c;g.beginPath();for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,q=i%2?r*.45:r;g.lineTo(x+Math.cos(a)*q,y+Math.sin(a)*q)}g.closePath();g.fill()}
-function xDraw(){const t=tick;
-for(const q of ST){if(q.got)continue;const y=q.y+Math.sin(t/12+q.k)*3;glow(q.x,y,22,'#fff27a',q.old?.25:.6);xStar(q.x,y,11,q.old?'rgba(255,242,122,.45)':'#fff27a')}
-if(CH){const o=CH.got||CH.old,x=CH.x,y=CH.y;if(!o)glow(x,y,20,'#ffd34f',.35);rr(x-14,y-4,28,16,3,o?'#6b4a1e':lin(g,y-4,y+12,'#d99a2b','#8a5a14'),'#3a2208',1.4);rr(x-14,y-12,28,10,4,o?'#7d5726':'#f0b542','#3a2208',1.4);g.fillStyle='#ffe066';g.fillRect(x-3,y-6,6,8)}
-for(const b of BP){glow(b.x+6,b.y+6,14,'#ff4fa0',.8);g.fillStyle='#ff4fa0';g.beginPath();g.arc(b.x+6,b.y+6,6,0,PI2);g.fill()}
-const B=BS;if(B&&!(B.hp<=0&&B.dt>0&&(t&2))){const c=['#4fd16b','#c24fff','#ff6a2b','#4fd1d1','#ffd34f','#ff4fa0'][B.w2],fl=B.hurt>0&&(t>>2)&1;g.save();g.translate(B.x+B.w/2,B.y+B.h);const sq=B.g?1:1.08;g.scale(1/sq,sq);glow(0,-32,56,c,.4);
-rr(-30,-64,60,64,16,fl?'#fff':lin(g,-64,0,c,'#222a44'),'#0b0830',2.2);g.fillStyle=fl?'#fff':'#ffd34f';for(let i=0;i<4;i++){g.beginPath();g.moveTo(-24+i*16,-64);g.lineTo(-16+i*16,-78);g.lineTo(-8+i*16,-64);g.fill()}
-for(const ex of[-12,12]){g.fillStyle='#fff';g.beginPath();g.arc(ex,-40,8,0,PI2);g.fill();g.fillStyle='#200';g.beginPath();g.arc(ex+B.di
+function xStar(x,y,r,c){g.fillStyle=c;g.beginPath();for(let i=0;i<10;i++){const a=-Math.PI/
