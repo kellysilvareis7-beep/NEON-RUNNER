@@ -187,4 +187,4 @@ mp('levels',1);
 if(mode==1&&!SV.sec){SV.sec=1;SV.coins+=250;giveLife();note('FASE SECRETA! +250 MOEDAS +1 VIDA')}
 if(mode==2&&SV.evDone!=dayNum()){SV.evDone=dayNum();SV.coins+=200;giveLife();note('EVENTO COMPLETO! +200 MOEDAS +1 VIDA')}
 xAch()}
-function xStar(x,y,r,c){g.fillStyle=c;
+function xStar(x,y,r,c){g.fillStyle=c;g.beginPath();for(let i=0;i<10;i++){const a=-Math.PI/
